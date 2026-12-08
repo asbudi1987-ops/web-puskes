@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087e78">
+  <title>Admin — Puskesmas Siring Betik</title>
+  <style>
+    :root{--teal:#087e78;--dark:#075e5a;--ink:#173b3a;--muted:#607876;--line:#dce9e6;--mint:#e9f7f3;--danger:#a62d2d;--shadow:0 18px 50px #103c3714}*{box-sizing:border-box}body{margin:0;background:#f5faf8;color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}.top{background:white;border-bottom:1px solid var(--line)}.topin{max-width:1050px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:17px}.brand span{color:var(--teal)}.top a{color:var(--teal);font-weight:700;text-decoration:none}.wrap{max-width:1050px;margin:35px auto;padding:0 22px}.panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px}.login{max-width:430px;margin:8vh auto}.login h1,.title h1{margin:0;font-size:28px;letter-spacing:-.7px}.muted{color:var(--muted)}label{display:block;font-weight:700;font-size:13px;margin:15px 0 0}input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1px solid #cbded9;border-radius:11px;background:#fff;color:var(--ink)}textarea{min-height:150px;resize:vertical}.btn{border:0;border-radius:999px;padding:12px 18px;background:var(--teal);color:white;font-weight:750;cursor:pointer}.btn:hover{background:var(--dark)}.btn.secondary{background:white;color:var(--teal);border:1px solid #b9d8d1}.btn.danger{background:#fff;color:var(--danger);border:1px solid #e8caca}.actions{display:flex;gap:9px;align-items:center;margin-top:18px;flex-wrap:wrap}.error{color:var(--danger);font-size:13px;min-height:20px;margin:9px 0}.success{color:var(--teal-dark);font-size:13px;min-height:20px;margin:9px 0}.hidden{display:none!important}.title{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:21px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.items{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:14px;padding:15px}.item h3{margin:5px 0;font-size:17px}.item p{margin:0;color:var(--muted);font-size:13px}.tag{color:var(--teal);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.5px}.item-actions{display:flex;gap:8px;margin-top:12px}.item-actions button{padding:8px 13px;font-size:12px}.empty{border:1px dashed #b6d3cc;background:#f8fbfa;border-radius:14px;padding:22px;color:var(--muted);text-align:center}.hint{font-size:12px;color:var(--muted);margin:14px 0 0}.message{border-radius:12px;padding:10px 13px;background:#edf8f5;color:#476c65;font-size:13px;margin:14px 0 0}@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{margin:22px auto;padding:0 15px}.panel{padding:20px}.title{align-items:center}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="topin"><div class="brand"><span>✚</span> Puskesmas Siring Betik · Admin</div><a href="/">Lihat website ↗</a></div></header>
+  <main class="wrap">
+    <section class="panel login" id="login-panel">
+      <h1>Masuk ke panel admin</h1><p class="muted">Kelola informasi kesehatan dan kegiatan Puskesmas.</p>
+      <form id="login-form"><label>Nama pengguna<input name="username" value="admin" autocomplete="username" required></label><label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label><p class="error" id="login-error" role="alert"></p><button class="btn" type="submit">Masuk</button></form>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="title"><div><h1>Kelola postingan</h1><div class="muted">Postingan yang diterbitkan akan muncul pada halaman Informasi Kesehatan.</div></div><button class="btn secondary" id="logout">Keluar</button></div>
+      <div class="layout">
+        <section class="panel"><h2 id="editor-title" style="margin:0">Buat postingan</h2><form id="post-form">
+          <input type="hidden" name="id">
+          <label>Kategori<select name="category" required><option>Informasi Kesehatan</option><option>Kegiatan Puskesmas</option></select></label>
+          <label>Judul<input name="title" maxlength="120" required placeholder="Judul postingan"></label>
+          <label>Ringkasan<input name="excerpt" maxlength="320" required placeholder="Ringkasan singkat untuk kartu informasi"></label>
+          <label>Isi postingan<textarea name="content" maxlength="12000" required placeholder="Tulis informasi atau cerita kegiatan di sini"></textarea></label>
+          <p class="error" id="post-error" role="alert"></p><p class="success" id="post-success" role="status"></p>
+          <div class="actions"><button class="btn" type="submit" id="save-button">Terbitkan</button><button class="btn secondary hidden" type="button" id="cancel-edit">Batal mengedit</button></div>
+        </form><p class="hint">Gunakan informasi kesehatan yang sudah ditinjau Puskesmas. Teks postingan ditampilkan apa adanya.</p></section>
+        <section class="panel"><h2 style="margin:0 0 15px">Postingan terbit</h2><div id="posts-list" class="items"><div class="empty">Memuat postingan…</div></div></section>
+      </div>
+    </section>
+  </main>
+  <script>
+    const loginPanel=document.querySelector('#login-panel'),dashboard=document.querySelector('#dashboard'),loginForm=document.querySelector('#login-form'),loginError=document.querySelector('#login-error'),postForm=document.querySelector('#post-form'),postError=document.querySelector('#post-error'),postSuccess=document.querySelector('#post-success'),postsList=document.querySelector('#posts-list');
+    let csrfToken='';
+    async function callApi(url,options={}){const headers={...(options.body?{'Content-Type':'application/json'}:{}),...(csrfToken?{'X-CSRF-Token':csrfToken}:{}),...(options.headers||{})};const res=await fetch(url,{...options,headers,credentials:'same-origin'});const data=await res.json().catch(()=>({error:'Respons server tidak terbaca.'}));if(!res.ok)throw new Error(data.error||'Permintaan gagal.');return data}
+    function showDashboard(){loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');loadPosts()}
+    function showLogin(){dashboard.classList.add('hidden');loginPanel.classList.remove('hidden')}
+    async function loadSession(){try{const s=await callApi('/api/session');csrfToken=s.csrfToken||'';if(s.authenticated)showDashboard();else showLogin()}catch{showLogin()}}
+    loginForm.addEventListener('submit',async e=>{e.preventDefault();loginError.textContent='';const fd=new FormData(loginForm);try{const s=await callApi('/api/login',{method:'POST',body:JSON.stringify({username:fd.get('username'),password:fd.get('password')})});csrfToken=s.csrfToken;loginForm.reset();showDashboard()}catch(error){loginError.textContent=error.message}});
+    function formatDate(value){return new Intl.DateTimeFormat('id-ID',{dateStyle:'medium'}).format(new Date(value))}
+    async function loadPosts(){try{const posts=await callApi('/api/posts');postsList.replaceChildren();if(!posts.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Belum ada postingan. Buat postingan pertama melalui formulir.';postsList.append(empty);return}for(const post of posts){const card=document.createElement('article');card.className='item';const tag=document.createElement('div');tag.className='tag';tag.textContent=post.category;const title=document.createElement('h3');title.textContent=post.title;const summary=document.createElement('p');summary.textContent=`${formatDate(post.publishedAt)} · ${post.excerpt}`;const actions=document.createElement('div');actions.className='item-actions';const edit=document.createElement('button');edit.className='btn secondary';edit.textContent='Edit';edit.addEventListener('click',()=>editPost(post));const del=document.createElement('button');del.className='btn danger';del.textContent='Hapus';del.addEventListener('click',()=>deletePost(post));actions.append(edit,del);card.append(tag,title,summary,actions);postsList.append(card)}}catch(error){postsList.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent=error.message;postsList.append(empty)}}
+    function editPost(post){postForm.elements.id.value=post.id;postForm.elements.category.value=post.category;postForm.elements.title.value=post.title;postForm.elements.excerpt.value=post.excerpt;postForm.elements.content.value=post.content;document.querySelector('#editor-title').textContent='Edit postingan';document.querySelector('#save-button').textContent='Simpan perubahan';document.querySelector('#cancel-edit').classList.remove('hidden');postSuccess.textContent='';postError.textContent='';window.scrollTo({top:0,behavior:'smooth'})}
+    function resetEditor(){postForm.reset();postForm.elements.id.value='';document.querySelector('#editor-title').textContent='Buat postingan';document.querySelector('#save-button').textContent='Terbitkan';document.querySelector('#cancel-edit').classList.add('hidden')}
+    document.querySelector('#cancel-edit').addEventListener('click',resetEditor);
+    postForm.addEventListener('submit',async e=>{e.preventDefault();postError.textContent='';postSuccess.textContent='';const data=Object.fromEntries(new FormData(postForm).entries());const editing=!!data.id;try{await callApi('/api/posts',{method:'POST',body:JSON.stringify(data)});resetEditor();postSuccess.textContent=editing?'Perubahan berhasil disimpan.':'Postingan berhasil diterbitkan.';loadPosts()}catch(error){postError.textContent=error.message}});
+    async function deletePost(post){if(!confirm(`Hapus postingan “${post.title}”?`))return;try{await callApi(`/api/posts/${encodeURIComponent(post.id)}`,{method:'DELETE'});loadPosts()}catch(error){alert(error.message)}}
+    document.querySelector('#logout').addEventListener('click',async()=>{try{await callApi('/api/logout',{method:'POST'})}finally{csrfToken='';showLogin()}});
+    loadSession();
+  </script>
+</body>
+</html>
